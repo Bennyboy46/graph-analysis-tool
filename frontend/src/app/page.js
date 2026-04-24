@@ -9,7 +9,8 @@ import SummaryCard from '@/components/SummaryCard';
 import HierarchyCard from '@/components/HierarchyCard';
 import { AlertTriangle, AlertCircle } from 'lucide-react';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001/bfhl';
+const isProd = process.env.NODE_ENV === 'production';
+const API_URL = process.env.NEXT_PUBLIC_API_URL || (isProd ? '/_backend/bfhl' : 'http://localhost:3001/bfhl');
 
 export default function Home() {
   const [data, setData] = useState(null);
